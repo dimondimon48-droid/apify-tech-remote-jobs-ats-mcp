@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Zero-Block Tech & Remote Jobs Output",
+  "description": "Normalized live tech and remote job openings from Greenhouse, Lever, Ashby, Remotive & Arbeitnow.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Tech & Remote Jobs Dataset",
+      "description": "Dataset items containing company, title, location, remote flag, salary text, direct apply URL, and Markdown summaries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

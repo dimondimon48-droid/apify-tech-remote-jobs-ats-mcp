@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "tech-remote-jobs-ats-mcp",
+  "title": "Zero-Block Tech & Remote Jobs API (Greenhouse/Lever/Ashby)",
+  "description": "Zero-browser, zero-proxy job aggregator pulling live openings directly from Greenhouse, Lever, Ashby, Remotive & Arbeitnow official JSON APIs with clean schema & Markdown summaries for MCP/n8n/Clay.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "readme": "../README.md",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 300
+  }
+}

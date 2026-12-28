@@ -1,0 +1,73 @@
+{
+  "title": "Zero-Block Tech & Remote Jobs ATS API Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Job Sources",
+      "type": "array",
+      "description": "Choose any combination of greenhouse, lever, ashby, remotive, and arbeitnow.",
+      "default": ["greenhouse", "lever", "ashby", "remotive", "arbeitnow"],
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "keyword": {
+      "title": "Keyword Filter",
+      "type": "string",
+      "description": "Case-insensitive keyword matched against title, company, department, and location (e.g., engineer, python, ai, product).",
+      "default": "engineer",
+      "editor": "textfield"
+    },
+    "remoteOnly": {
+      "title": "Remote Only",
+      "type": "boolean",
+      "description": "When enabled, returns only remote/distributed/anywhere positions.",
+      "default": true
+    },
+    "locationFilter": {
+      "title": "Location Substring Filter (Optional)",
+      "type": "string",
+      "description": "Optional substring filter on location (e.g., US, Europe, London, San Francisco).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "greenhouseSlugs": {
+      "title": "Custom Greenhouse Board Slugs (Optional)",
+      "type": "array",
+      "description": "Override default Greenhouse boards (stripe, anthropic, databricks, figma, cloudflare, coinbase, discord).",
+      "default": [],
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "leverSlugs": {
+      "title": "Custom Lever Board Slugs (Optional)",
+      "type": "array",
+      "description": "Override default Lever boards (palantir, plaid, spotify).",
+      "default": [],
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "ashbySlugs": {
+      "title": "Custom Ashby Board Slugs (Optional)",
+      "type": "array",
+      "description": "Override default Ashby boards (openai, linear, notion, ramp).",
+      "default": [],
+      "editor": "stringList",
+      "items": { "type": "string" }
+    },
+    "maxJobs": {
+      "title": "Max Jobs Returned",
+      "type": "integer",
+      "description": "Maximum number of deduplicated job records returned per run (1-500).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "includeMarkdownSummary": {
+      "title": "Include LLM / MCP Markdown Summary",
+      "type": "boolean",
+      "description": "Attaches a clean markdown_summary field per job for AI agents and automated digests.",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "source": { "type": "string", "description": "ATS/board source (greenhouse, lever, ashby, remotive, arbeitnow)." },
+      "company": { "type": "string", "description": "Hiring company name." },
+      "title": { "type": "string", "description": "Job title." },
+      "location": { "type": "string", "description": "Job location text." },
+      "is_remote": { "type": "boolean", "description": "Whether role is remote-friendly." },
+      "department": { "type": "string", "description": "Team/department/tags." },
+      "employment_type": { "type": "string", "description": "Employment commitment/type." },
+      "posted_at": { "type": "string", "description": "Posting or updated date (YYYY-MM-DD)." },
+      "salary_text": { "type": "string", "description": "Salary summary if published by the board." },
+      "apply_url": { "type": "string", "description": "Direct application link." },
+      "markdown_summary": { "type": "string", "description": "Compact LLM-ready Markdown summary." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Tech & Remote Jobs Overview",
+      "transformation": {
+        "fields": ["company", "title", "location", "is_remote", "source", "apply_url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": { "label": "Company", "format": "text" },
+          "title": { "label": "Role", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "is_remote": { "label": "Remote", "format": "boolean" },
+          "source": { "label": "Source", "format": "text" },
+          "apply_url": { "label": "Apply", "format": "link" }
+        }
+      }
+    }
+  }
+}
